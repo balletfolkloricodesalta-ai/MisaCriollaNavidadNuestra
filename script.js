@@ -3,12 +3,24 @@
   const shareText = 'Misa Criolla · Navidad Nuestra — Programa de mano';
   const status = document.getElementById('share-status');
   const setStatus = (message) => { if (status) status.textContent = message; };
+
+  // Firefox ignores the download attribute on cross-origin image links. Show the
+  // complete Juglares portrait and remove the retired comments/guestbook area.
+  const style = document.createElement('style');
+  style.textContent = '.profile-card-wide img{object-fit:contain!important;object-position:center!important;background:#ece5d7}.profile-detail-photo img[src*="Juglares"]{object-fit:contain!important;object-position:center!important;background:#e8dfce}.guestbook{display:none!important}';
+  document.head.appendChild(style);
+  document.querySelectorAll('#comentarios, .guestbook').forEach((section) => section.remove());
+  document.querySelectorAll('a[href="#comentarios"]').forEach((link) => link.remove());
+
   const whatsapp = document.getElementById('share-whatsapp');
   if (!whatsapp) return;
   whatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
-  document.getElementById('share-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
-  document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
-  document.getElementById('share-button').addEventListener('click', async () => {
+  const facebook = document.getElementById('share-facebook');
+  if (facebook) facebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(pageUrl)}`;
+  const x = document.getElementById('share-x');
+  if (x) x.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+  const shareButton = document.getElementById('share-button');
+  if (shareButton) shareButton.addEventListener('click', async () => {
     if (navigator.share) {
       try { await navigator.share({ title: document.title, text: shareText, url: pageUrl }); }
       catch (error) { if (error.name !== 'AbortError') setStatus('No se pudo abrir el menú para compartir.'); }
@@ -17,7 +29,8 @@
       catch { setStatus('Usá los enlaces de WhatsApp, Facebook o X para compartir.'); }
     }
   });
-  document.getElementById('copy-link').addEventListener('click', async () => {
+  const copyLink = document.getElementById('copy-link');
+  if (copyLink) copyLink.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(pageUrl); setStatus('Enlace copiado. ¡Compartí el programa!'); }
     catch { setStatus('No se pudo copiar automáticamente. Copiá la dirección desde tu navegador.'); }
   });
