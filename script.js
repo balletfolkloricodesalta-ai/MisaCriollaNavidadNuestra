@@ -4,10 +4,19 @@
   const status = document.getElementById('share-status');
   const setStatus = (message) => { if (status) status.textContent = message; };
 
+  // Keep the program buttons pointed at the PDF that is actually stored in the repository.
+  const programPdf = './PROGRAMA%20DE%20MANO%20Misa%20Criolla%2011%2012%2013%20diceimbre%2020206.pdf';
+  document.querySelectorAll('a').forEach((link) => {
+    if (/descargar programa/i.test(link.textContent.trim())) {
+      link.href = programPdf;
+      link.setAttribute('download', 'PROGRAMA DE MANO Misa Criolla 11 12 13 diceimbre 20206.pdf');
+    }
+  });
+
   // Firefox ignores the download attribute on cross-origin image links. Show the
   // complete Juglares portrait and remove the retired comments/guestbook area.
   const style = document.createElement('style');
-  style.textContent = '.profile-card-wide img{object-fit:contain!important;object-position:center!important;background:#ece5d7}.profile-detail-photo img[src*="Juglares"]{object-fit:contain!important;object-position:center!important;background:#e8dfce}.guestbook{display:none!important}';
+  style.textContent = '.profile-card-wide img{object-fit:contain!important;object-position:center!important;background:#ece5d7}.profile-detail-photo img[src*="Juglares"]{object-fit:contain!important;object-position:center!important;background:#ece5d7}';
   document.head.appendChild(style);
   document.querySelectorAll('#comentarios, .guestbook').forEach((section) => section.remove());
   document.querySelectorAll('a[href="#comentarios"]').forEach((link) => link.remove());
