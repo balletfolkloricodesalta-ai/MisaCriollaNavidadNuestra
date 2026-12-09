@@ -4,11 +4,13 @@
   const status = document.getElementById('share-status');
   const setStatus = (message) => { if (status) status.textContent = message; };
 
-  // Enlace actualizado al PDF corregido cargado en el repositorio.
+  // Use the corrected PDF currently stored in the repository for every program link.
   const programPdf = './PROGRAMA%20DE%20MANO%20Misa%20Criolla%2011%2012%2013%20diciembre%202026.pdf';
   const programFilename = 'PROGRAMA DE MANO Misa Criolla 11 12 13 diciembre 2026.pdf';
   document.querySelectorAll('a').forEach((link) => {
-    if (/descargar programa/i.test(link.textContent.trim())) {
+    const text = link.textContent.trim();
+    const href = link.getAttribute('href') || '';
+    if (/descargar programa/i.test(text) || /PROGRAMA/i.test(href)) {
       link.href = programPdf;
       link.setAttribute('download', programFilename);
       link.setAttribute('type', 'application/pdf');
